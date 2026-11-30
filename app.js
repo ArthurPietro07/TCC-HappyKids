@@ -3,7 +3,7 @@ const session = require('express-session');
 const path = require('path');
 const dotenv = require('dotenv');
 const moment = require('moment');
-require('./config/database');
+// require('./config/database');  <-- movido para depois do listen
 
 dotenv.config();
 
@@ -26,7 +26,7 @@ app.use(session({
     secret: process.env.SESSION_SECRET || 'happykids_secret_key_2024',
     resave: false,
     saveUninitialized: true,
-    cookie: { 
+    cookie: {
         maxAge: 3600000,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax'
@@ -75,7 +75,7 @@ app.use((req, res, next) => {
 
 // Tratamento de erro 404
 app.use((req, res) => {
-    res.status(404).render('error', { 
+    res.status(404).render('error', {
         message: 'Página não encontrada',
         error: { status: 404 }
     });
@@ -84,7 +84,9 @@ app.use((req, res) => {
 // ========== INICIALIZAÇÃO DO SERVIDOR ==========
 const port = process.env.PORT || 10000;
 const server = app.listen(port, '0.0.0.0', () => {
-    console.log(`✅ Servidor rodando na porta ${port}`);
+    console.log(`✅ Servidor rodando na porta ${port} em 0.0.0.0`);
+    // Conexão com o banco DEPOIS de o servidor estar escutando
+    require('./config/database');
 });
 server.on('error', (err) => {
     console.error('Erro ao iniciar servidor:', err);
