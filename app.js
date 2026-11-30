@@ -42,6 +42,12 @@ app.use((req, res, next) => {
     next();
 });
 
+// ===== HEALTH CHECK (para o Render) =====
+app.get('/health', (req, res) => {
+    res.status(200).send('OK');
+});
+// =========================================
+
 // ===== REDIRECIONAMENTOS =====
 app.get('/login', (req, res) => res.redirect('/auth/login'));
 app.get('/cadastro', (req, res) => res.redirect('/auth/cadastro'));
