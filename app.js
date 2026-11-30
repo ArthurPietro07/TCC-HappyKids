@@ -83,8 +83,11 @@ app.use((req, res) => {
 
 // ========== INICIALIZAÇÃO DO SERVIDOR ==========
 const port = process.env.PORT || 10000;
-app.listen(port, '0.0.0.0', () => {
+const server = app.listen(port, '0.0.0.0', () => {
     console.log(`✅ Servidor rodando na porta ${port}`);
+});
+server.on('error', (err) => {
+    console.error('Erro ao iniciar servidor:', err);
 });
 
 module.exports = app;
